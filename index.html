@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza | Digital Universe</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="creator-mode">
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <a href="/admin" class="logo" title="Admin Control Room">HAMZA<span>.DEV</span></a>
+        <div class="live-status">
+            <span class="pulse-dot"></span>
+            <span id="status-text">Loading live vibe...</span>
+            <span class="clock-badge" id="lahore-clock">00:00 PKT</span>
+        </div>
+        <button id="mode-toggle" class="mode-btn">⚡ Dev Terminal</button>
+    </nav>
+
+    <!-- CREATOR / PERSONAL VIBE MODE -->
+    <main id="creator-view">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge">✨ Full-Stack Developer & Creative Designer</span>
+                <h1>Assalam-o-Alaikum, I'm <span class="gradient-text">Muhammad Hamza</span></h1>
+                <p>BS IT Graduate • Full-Stack Web Builder • Visual Designer. Welcome to my personal digital universe—where code meets creativity, memories, and big ambitions.</p>
+                <div class="hero-buttons">
+                    <a href="#bento" class="btn-primary">Explore My Universe</a>
+                    <a href="#ngl" class="btn-secondary">Ask Anonymous 🕵️</a>
+                    <a href="#guestbook" class="btn-secondary">Sign Guestbook ✍️</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="profile-frame">
+                    <img src="images/hamza.jpg" alt="Hamza" onerror="this.src='https://via.placeholder.com/300x350/1e1e2e/00f5d4?text=Upload+in+Admin'">
+                </div>
+                <div class="card-footer">
+                    <h3>Muhammad Hamza</h3>
+                    <p>Lahore, Pakistan • Code & Design</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Bento Grid (Personality, Setup & Stats) -->
+        <section id="bento" class="section">
+            <h2 class="section-title">🌌 Inside My Universe</h2>
+            <div class="bento-grid">
+                <div class="bento-box">
+                    <span class="tag">💻 Daily Tech Rig</span>
+                    <h3>Windows 11 + WSL2 Ubuntu</h3>
+                    <p>VS Code, Python Flask, Node.js, Git/GitHub, aur Canva Pro—late-night coding & designing setup.</p>
+                </div>
+                <div class="bento-box">
+                    <span class="tag">🌍 Work & Availability</span>
+                    <h3>Open to Global Remote Roles</h3>
+                    <p>Aligned with US & UK shifts. Full-Stack Web Development, Python Automation & IT Support.</p>
+                </div>
+                <div class="bento-box">
+                    <span class="tag">⚡ Vibe & Interests</span>
+                    <h3>Design • Tech • Hustle</h3>
+                    <p>Creating brand identities, exploring Linux DevOps, aur naye full-stack ideas ko reality banana.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study & Career Timeline -->
+        <section id="journey" class="section">
+            <h2 class="section-title">🎓 Study & Tech Journey</h2>
+            <div class="timeline">
+                <div class="timeline-card">
+                    <span class="year">2026</span>
+                    <h3>BS Information Technology (BS IT)</h3>
+                    <p>University of Education, Lahore — Completed degree with focus on Web Architecture, HCI, Computer Graphics & Software Engineering.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="year">Internships & Certifications</span>
+                    <h3>Full-Stack, Python & Cloud</h3>
+                    <p>Hands-on builds with CodeAlpha Internship, PSEB Bootcamp, APTIC & PAFLA Soft Skills.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="year">Foundation</span>
+                    <h3>ADP Computer Science & ICS</h3>
+                    <p>University of Management and Technology (UMT) — Strong programming and database foundation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Projects & Graphic Design Vault -->
+        <section id="projects" class="section">
+            <h2 class="section-title">🚀 Featured Work & Designs</h2>
+            <div id="dynamic-projects" class="grid-3">
+                <!-- Database se projects yahan load honge -->
+            </div>
+        </section>
+
+        <!-- Dynamic Bucket List & Goals Tracker -->
+        <section id="goals" class="section">
+            <h2 class="section-title">🎯 Life & Career Bucket List</h2>
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <span>Mission Progress</span>
+                    <span id="goal-percent">0%</span>
+                </div>
+                <div class="progress-bar"><div id="goal-fill" class="progress-fill"></div></div>
+            </div>
+            <div id="dynamic-goals" class="goals-grid">
+                <!-- Database se goals yahan load honge -->
+            </div>
+        </section>
+
+        <!-- Dynamic Polaroid Photo Wall -->
+        <section id="gallery" class="section">
+            <h2 class="section-title">📸 Personal Life & Memories</h2>
+            <div id="dynamic-gallery" class="polaroid-grid">
+                <!-- Database se photos yahan load honge -->
+            </div>
+        </section>
+
+        <!-- NGL Anonymous Q&A Section -->
+        <section id="ngl" class="section">
+            <h2 class="section-title">🕵️ Anonymous Q&A (Ask Anything)</h2>
+            <p class="section-sub">Bina naam bataye koi bhi sawal ya message bhejo—jawab dene par yahan publish hoga!</p>
+            <div class="guestbook-container">
+                <form id="ngl-form" class="guestbook-form">
+                    <textarea id="ngl-question" rows="3" placeholder="Apna secret sawal likho (100% Anonymous)..." required></textarea>
+                    <button type="submit" class="btn-primary">Send Anonymously 🤫</button>
+                </form>
+                <div id="ngl-list" class="guestbook-list">
+                    <!-- Published Q&A yahan load honge -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Guestbook -->
+        <section id="guestbook" class="section">
+            <h2 class="section-title">✍️ Wall of Fame (Guestbook)</h2>
+            <div class="guestbook-container">
+                <form id="guestbook-form" class="guestbook-form">
+                    <input type="text" id="guest-name" placeholder="Tumhara Naam..." required>
+                    <textarea id="guest-msg" rows="3" placeholder="Hamza ke liye koi pyara sa message..." required></textarea>
+                    <button type="submit" class="btn-primary">Post to Wall 🚀</button>
+                </form>
+                <div id="guestbook-list" class="guestbook-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- DEVELOPER / TERMINAL MODE -->
+    <main id="dev-view" class="hidden">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="term-title">hamza@ubuntu:~/universe — bash</span>
+            </div>
+            <div class="terminal-body" id="terminal-output">
+                <p>Welcome to <strong>HamzaOS v3.0</strong> (Full-Stack Kernel)</p>
+                <p>Type <span class="cmd">help</span> to explore commands or <span class="cmd">admin</span> to open Control Room.</p>
+            </div>
+            <div class="terminal-input-line">
+                <span class="prompt">hamza@universe:~$</span>
+                <input type="text" id="terminal-input" placeholder="Type 'help', 'whoami', 'skills', 'goals', 'admin'..." autocomplete="off">
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Virtual Hamza AI Chat -->
+    <div class="ai-widget">
+        <button id="ai-toggle-btn" class="ai-fab">🤖 Ask Virtual Hamza</button>
+        <div id="ai-box" class="ai-box hidden">
+            <div class="ai-header">
+                <span>🤖 Virtual Hamza (Digital Twin)</span>
+                <button id="ai-close">✖</button>
+            </div>
+            <div id="ai-messages" class="ai-messages">
+                <p class="bot-msg">AoA! Main Hamza ka digital twin hoon. Mujhse meri <b>study</b>, <b>skills</b>, <b>projects</b>, ya <b>goals</b> ke baare mein poocho!</p>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" id="ai-input" placeholder="Ask something...">
+                <button id="ai-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
