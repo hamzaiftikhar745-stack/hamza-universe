@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hamza | Digital Universe</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="creator-mode">
@@ -36,7 +36,7 @@
             </div>
             <div class="hero-card">
                 <div class="profile-frame">
-                    <img src="images/hamza.jpg" alt="Hamza" onerror="this.src='https://via.placeholder.com/300x350/1e1e2e/00f5d4?text=Upload+in+Admin'">
+                    <img src="hamza.jpg" alt="Hamza" onerror="this.src='https://via.placeholder.com/300x350/1e1e2e/00f5d4?text=Hamza'">
                 </div>
                 <div class="card-footer">
                     <h3>Muhammad Hamza</h3>
@@ -45,7 +45,7 @@
             </div>
         </section>
 
-        <!-- Personal Bento Grid (Personality, Setup & Stats) -->
+        <!-- Personal Bento Grid -->
         <section id="bento" class="section">
             <h2 class="section-title">🌌 Inside My Universe</h2>
             <div class="bento-grid">
@@ -92,9 +92,7 @@
         <!-- Dynamic Projects & Graphic Design Vault -->
         <section id="projects" class="section">
             <h2 class="section-title">🚀 Featured Work & Designs</h2>
-            <div id="dynamic-projects" class="grid-3">
-                <!-- Database se projects yahan load honge -->
-            </div>
+            <div id="dynamic-projects" class="grid-3"></div>
         </section>
 
         <!-- Dynamic Bucket List & Goals Tracker -->
@@ -107,17 +105,13 @@
                 </div>
                 <div class="progress-bar"><div id="goal-fill" class="progress-fill"></div></div>
             </div>
-            <div id="dynamic-goals" class="goals-grid">
-                <!-- Database se goals yahan load honge -->
-            </div>
+            <div id="dynamic-goals" class="goals-grid"></div>
         </section>
 
         <!-- Dynamic Polaroid Photo Wall -->
         <section id="gallery" class="section">
             <h2 class="section-title">📸 Personal Life & Memories</h2>
-            <div id="dynamic-gallery" class="polaroid-grid">
-                <!-- Database se photos yahan load honge -->
-            </div>
+            <div id="dynamic-gallery" class="polaroid-grid"></div>
         </section>
 
         <!-- NGL Anonymous Q&A Section -->
@@ -129,9 +123,7 @@
                     <textarea id="ngl-question" rows="3" placeholder="Apna secret sawal likho (100% Anonymous)..." required></textarea>
                     <button type="submit" class="btn-primary">Send Anonymously 🤫</button>
                 </form>
-                <div id="ngl-list" class="guestbook-list">
-                    <!-- Published Q&A yahan load honge -->
-                </div>
+                <div id="ngl-list" class="guestbook-list"></div>
             </div>
         </section>
 
@@ -147,6 +139,34 @@
                 <div id="guestbook-list" class="guestbook-list"></div>
             </div>
         </section>
+
+        <!-- Direct Hire Me / Contact Inbox -->
+        <section id="contact" class="section">
+            <h2 class="section-title">📩 Work With Me / Direct Message</h2>
+            <p class="section-sub">Koi project, job offer, ya collaboration hai? Seedha private message bhejo—yeh sirf mere Admin Control Room mein aayega!</p>
+            <div class="guestbook-container">
+                <form id="contact-form" class="guestbook-form">
+                    <input type="text" id="contact-name" placeholder="Your Name / Company..." required>
+                    <input type="email" id="contact-email" placeholder="Your Email..." required>
+                    <textarea id="contact-msg" rows="3" placeholder="Project details ya message..." required></textarea>
+                    <button type="submit" class="btn-primary">Send Private Inquiry 🔒</button>
+                </form>
+                <div class="bento-box" style="display:flex; flex-direction:column; justify-content:center;">
+                    <span class="tag">⚡ Quick Connect</span>
+                    <h3>Let's Build Something Iconic</h3>
+                    <p>Available for Remote Full-Stack roles, Python Automation, Web Apps, aur Brand Design projects.</p>
+                    <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:10px;">
+                        <a href="https://github.com/hamzaiftikhar745-stack" target="_blank" class="btn-secondary">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/muhammad-hamza-696373269" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>Crafted with 💻 & 🎨 by <strong>Muhammad Hamza</strong> • Lahore, Pakistan (2026)</p>
+        </footer>
     </main>
 
     <!-- DEVELOPER / TERMINAL MODE -->
@@ -162,10 +182,16 @@
             </div>
             <div class="terminal-input-line">
                 <span class="prompt">hamza@universe:~$</span>
-                <input type="text" id="terminal-input" placeholder="Type 'help', 'whoami', 'skills', 'goals', 'admin'..." autocomplete="off">
+                <input type="text" id="terminal-input" placeholder="Type 'help', 'whoami', 'skills', 'admin'..." autocomplete="off">
             </div>
         </div>
     </main>
+
+    <!-- Floating Lo-Fi Vibe Music Player -->
+    <button id="music-toggle" class="music-fab" title="Play/Pause Lo-Fi Coding Beat">🎵 Vibe: OFF</button>
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- Floating Virtual Hamza AI Chat -->
     <div class="ai-widget">
@@ -185,6 +211,6 @@
         </div>
     </div>
 
-    <script src="js/main.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
