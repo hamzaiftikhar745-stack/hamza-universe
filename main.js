@@ -5,13 +5,11 @@ const termInput = document.getElementById('terminal-input');
 const termOutput = document.getElementById('terminal-output');
 let isDevMode = false;
 
-// Live Lahore Clock
 setInterval(() => {
     const now = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
     document.getElementById('lahore-clock').textContent = `${now} PKT`;
 }, 1000);
 
-// Mode Switch
 modeToggle.addEventListener('click', () => {
     isDevMode = !isDevMode;
     creatorView.classList.toggle('hidden', isDevMode);
@@ -20,15 +18,12 @@ modeToggle.addEventListener('click', () => {
     if (isDevMode) termInput.focus();
 });
 
-// Load Full-Stack Universe Data
 async function loadUniverse() {
     const res = await fetch('/api/universe');
     const data = await res.json();
 
-    // 1. Live Status
     document.getElementById('status-text').textContent = data.status;
 
-    // 2. Dynamic Projects
     document.getElementById('dynamic-projects').innerHTML = data.projects.map(p => `
         <div class="work-card">
             <div class="tag">${p.tag}</div>
@@ -38,7 +33,6 @@ async function loadUniverse() {
         </div>
     `).join('');
 
-    // 3. Dynamic Bucket List Goals + Progress Bar
     const total = data.goals.length;
     const done = data.goals.filter(g => g.completed === 1).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
@@ -51,10 +45,9 @@ async function loadUniverse() {
         </div>
     `).join('');
 
-    // 4. Dynamic Photo Wall
     document.getElementById('dynamic-gallery').innerHTML = data.photos.map(p => `
         <div class="polaroid">
-            <img src="images/${p.filename}" alt="${p.caption}" onerror="this.src='https://via.placeholder.com/250x250/2a2a40/00f5d4?text=Hamza+Memory'">
+            <img src="${p.filename}" alt="${p.caption}" onerror="this.src='https://via.placeholder.com/250x250/2a2a40/00f5d4?text=Hamza+Memory'">
             <div class="polaroid-footer">
                 <span>${p.caption}</span>
                 <button class="like-btn" onclick="likePhoto(${p.id})">❤️ <span id="likes-${p.id}">${p.likes}</span></button>
@@ -62,7 +55,6 @@ async function loadUniverse() {
         </div>
     `).join('');
 
-    // 5. NGL Published Q&A
     const nglList = document.getElementById('ngl-list');
     nglList.innerHTML = data.ngl_public.length ? data.ngl_public.map(n => `
         <div class="guest-note">
@@ -71,7 +63,6 @@ async function loadUniverse() {
         </div>
     `).join('') : '<p style="color:#adb5bd;">Pehla anonymous sawal tum poocho!</p>';
 
-    // 6. Guestbook
     const gbList = document.getElementById('guestbook-list');
     gbList.innerHTML = data.messages.length ? data.messages.map(m => `
         <div class="guest-note">
@@ -113,7 +104,37 @@ document.getElementById('guestbook-form').addEventListener('submit', async (e) =
     }
 });
 
-// Terminal Commands
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const sender = document.getElementById('contact-name').value;
+    const email = document.getElementById('contact-email').value;
+    const message = document.getElementById('contact-msg').value;
+    const res = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sender, email, message })
+    });
+    if (res.ok) {
+        document.getElementById('contact-form').reset();
+        alert('🔒 Private message sent directly to Hamza!');
+    }
+});
+
+const musicBtn = document.getElementById('music-toggle');
+const bgMusic = document.getElementById('bg-music');
+let isPlaying = false;
+
+musicBtn.addEventListener('click', () => {
+    if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.textContent = '🎵 Vibe: OFF';
+    } else {
+        bgMusic.volume = 0.35;
+        bgMusic.play();
+        musicBtn.textContent = '🎶 Vibe: ON';
+    }
+    isPlaying = !isPlaying;
+});
+
 const commands = {
     help: "Commands: <span class='cmd'>whoami</span>, <span class='cmd'>study</span>, <span class='cmd'>skills</span>, <span class='cmd'>admin</span>, <span class='cmd'>clear</span>",
     whoami: "Muhammad Hamza — BS IT Graduate from Lahore, Pakistan. Full-Stack Developer & Designer.",
@@ -135,7 +156,6 @@ termInput.addEventListener('keydown', (e) => {
     }
 });
 
-// Virtual Hamza Chat
 const aiToggle = document.getElementById('ai-toggle-btn');
 const aiBox = document.getElementById('ai-box');
 const aiClose = document.getElementById('ai-close');
